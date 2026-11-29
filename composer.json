@@ -10,7 +10,7 @@
         "laravel/framework": "^12.0",
         "laravel/tinker": "^2.10.1",
         "streams/core": "2.0.x-dev",
-        "streams/sdk": "dev-1.0#563babf4801b4058ce9a4fd82877314c26e74a71"
+        "streams/sdk": "1.0.x-dev"
     },
     "require-dev": {
         "fakerphp/faker": "^1.23",
@@ -23,14 +23,14 @@
     },
     "repositories": [
         {
-            "type": "path",
-            "url": "../_packages/streams-sdk",
-            "options": {
-                "symlink": true,
-                "versions": {
-                    "streams/sdk": "dev-1.0"
-                }
-            }
+            "type": "vcs",
+            "url": "https://github.com/laravel-streams/streams-core.git",
+            "no-api": true
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/laravel-streams/streams-sdk.git",
+            "no-api": true
         }
     ],
     "autoload": {
