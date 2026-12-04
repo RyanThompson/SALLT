@@ -4188,12 +4188,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel-streams/streams-sdk.git",
-                "reference": "de5b5079a5d383af6c2328ae3b5e1a0e534af185"
+                "reference": "a957179d376af55de6e29c47b4c23cbb4cfe204a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel-streams/streams-sdk/zipball/de5b5079a5d383af6c2328ae3b5e1a0e534af185",
-                "reference": "de5b5079a5d383af6c2328ae3b5e1a0e534af185",
+                "url": "https://api.github.com/repos/laravel-streams/streams-sdk/zipball/a957179d376af55de6e29c47b4c23cbb4cfe204a",
+                "reference": "a957179d376af55de6e29c47b4c23cbb4cfe204a",
                 "shasum": ""
             },
             "require": {
@@ -4208,7 +4208,9 @@
                 "livewire/livewire": "^3.6",
                 "mockery/mockery": "^1.6",
                 "orchestra/testbench-core": "^10.0",
-                "phpunit/phpunit": "^11.5"
+                "phpunit/phpunit": "^11.5",
+                "streams/api": "^1.0",
+                "streams/ui": "^1.0"
             },
             "suggest": {
                 "laravel/mcp": "Required to run the Streams MCP server for AI agents (php artisan mcp:start streams). Needs Laravel 11.45+ or 12.41+.",
@@ -4250,7 +4252,7 @@
                 "source": "https://github.com/laravel-streams/streams-sdk",
                 "docs": "https://streams.dev/docs/sdk/introduction"
             },
-            "time": "2026-11-29T04:15:13+00:00"
+            "time": "2026-12-03T17:52:15+00:00"
         },
         {
             "name": "symfony/clock",
