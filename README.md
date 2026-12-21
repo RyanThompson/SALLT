@@ -2,47 +2,75 @@
 
 **S**treams · **A**lpine.js · **L**aravel · **L**ivewire · **T**ailwind
 
-Brand mark: **🧂**.
+SALLT starts with a Laravel app, Streams Core and the Streams SDK. The SDK generates your app from a recipe rather than copying a starter template.
 
 ## Path 1 — Laravel create-project (this repo)
 
-Minimal download, then SDK onboard TUI. **No starter templates yet** — onboard records generation *options*; recipes emit code as generators land.
+Follow these steps to generate a local Todos example with a public page, an API and an admin panel.
+
+### Prerequisites
+
+- [PHP and Composer](https://laravel.com/docs/12.x/installation#installing-php). Use PHP 8.2 or newer with `dom`, `xml` and `pdo_sqlite` enabled. The starter uses SQLite for the first migration.
+- [Node.js and npm](https://nodejs.org/en/download) for the frontend build.
+
+The steps below were tested on Linux with PHP 8.5, Composer 2 and Node.js 24.
+
+### Create the app
+
+Run this from the directory that should contain `my-app`. SALLT has no stable release yet, so Composer needs `--stability=dev`.
 
 ```bash
-composer create-project ryanthompson/sallt my-app \
+composer create-project ryanthompson/sallt my-app --stability=dev \
   --repository='{"type":"vcs","url":"https://github.com/RyanThompson/SALLT"}'
 ```
 
-What Composer installs on top of the Laravel shell:
+Composer sets up SQLite, runs migrations and starts `php artisan streams:onboard` automatically. If prompted, accept the defaults for this walkthrough. This saves your choices in `streams.onboard.json` without generating the example yet.
 
-| Package | Role |
-|---|---|
-| `streams/core` | Platform |
-| `streams/sdk` | Generators + **`streams:onboard`** TUI |
+### Generate the Todos example
 
-After create-project scripts (key, sqlite, migrate), Composer runs:
+The next command uses the full `--kitchen-sink` recipe instead of the initial defaults. `--apply` generates the example and installs `streams/ui` and `streams/api` through Composer.
 
-```bash
-php artisan streams:onboard
-```
-
-(`sallt:onboard` is an alias.)
-
-That writes `streams.onboard.json` — a recipe of options (frontend, panels, tenancy, API, “discover existing Streams API/client?”, sample domain). Generators are not emitted until KindRegistry recipes exist for each step.
-
-Flags for CI / scripting:
+> Use `--force` only in the fresh app below. It can overwrite existing scaffold files.
 
 ```bash
-php artisan streams:onboard --defaults
-php artisan streams:onboard --kitchen-sink
-php artisan streams:onboard --json --no-write
-php artisan streams:onboard --surface=js   # path 2 preview
-php artisan streams:onboard --apply        # emit implemented steps (domain first)
+cd my-app
 php artisan streams:onboard --kitchen-sink --apply --force
+php artisan migrate
 php artisan streams:validate
 ```
 
-`--apply` currently scaffolds domain plumbing (Entry model, repository, lang locales, `streams/{handle}.json`, app-tree `$ref`). UI / API / Alpine / tenancy steps stay pending until their generators land.
+Check that validation reports `3 checked, 0 invalid.` This checks the stream definitions, not the running app.
+
+### Build and run
+
+```bash
+npm install
+npm run build
+php artisan serve
+```
+
+Open the URL printed by Artisan and check these paths:
+
+| Path | Expected result |
+|---|---|
+| `/` | A placeholder page titled **Todos** |
+| `/api/streams/todos/entries` | A JSON response, which can have `data: null` before any entries exist |
+| `/admin` | The sign-in page if you're signed out, then **Manage Todos** after sign-in |
+
+The generated example is not a complete task manager. **Add Todo** opens a title field but does not yet offer a save button. The admin panel may appear unstyled even after a successful build.
+
+### Other onboarding options
+
+`php artisan sallt:onboard` is an alias for `php artisan streams:onboard`. These are alternatives, not additional installation steps:
+
+| Option | Purpose |
+|---|---|
+| `--defaults` | Write a minimal recipe without prompts. |
+| `--kitchen-sink` | Write the full recipe without prompts. |
+| `--json --no-write` | Print the recipe without saving it. |
+| `--kitchen-sink --apply --dry-run` | Preview the full recipe without writing files or running Composer. |
+| `--apply` | Run the implemented generation steps for the selected recipe. |
+| `--surface=js` | Preview the JS path below. |
 
 ## Path 2 — JS / front-end (later)
 
@@ -54,7 +82,7 @@ When generation works, regenerate a todos app from a kitchen-sink (or documented
 
 ## Local dogfood
 
-- Path-pin SDK: `../_packages/streams-sdk` (see `composer.json`)
+- The starter uses VCS repositories for Streams packages (see [composer.json](composer.json)). You don't need a local SDK checkout.
 - Optional canon: `ln -sfn ../../_packages/ADR-SALLT packages/adr-sallt`
 - ADR lens: `adr/0001` · punch list: ADR-SALLT `PUNCHLIST.md`
 
